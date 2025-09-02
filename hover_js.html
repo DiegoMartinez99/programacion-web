@@ -34,9 +34,6 @@
       margin: 5px 0 0 0;
     }
 
-    .ul_class li:hover {
-        opacity: 0; /* Oculta el contenedor cuando pasas el mouse */
-    }
   </style>
   <script>
         // Cuando el mouse pasa por encima de algún elemento
@@ -49,7 +46,25 @@
             evt.target.style.color = 'red';
         }
         });
-</script>
+
+    window.addEventListener('mouseover', function(evt) {
+      // Find the closest <li> ancestor of the hovered element
+      const liElement = evt.target.closest('li');
+  
+      // Check if the liElement is inside the ul.ul_class
+      if (liElement && liElement.parentElement.classList.contains('ul_class')) {
+        liElement.style.opacity = 0;
+      }
+    });
+  
+    window.addEventListener('mouseout', function(evt) {
+      const liElement = evt.target.closest('li');
+  
+      if (liElement && liElement.parentElement.classList.contains('ul_class')) {
+        liElement.style.opacity = 1; // Reset opacity when mouse leaves
+      }
+    });
+  </script>
 </head>
 <body>
   <h1 class="header" style="color:red">Hello World! Hello OpenDay!</h1>
@@ -58,12 +73,10 @@
   <ul class="ul_class">
     <li>
       <img src="images/42.jpg" alt="">
-      <p>Description for Image 1</p>
       <a href="https://www.42Urduliz.com/" target="_blank">42Urduliz</a> 
     </li>
     <li>
       <img src="images/img_girl.jpg" alt="">
-      <p>Description for Image 2</p>
       <a href="https://www.42network.org/" target="_blank">42network</a> 
     </li>
   </ul>
