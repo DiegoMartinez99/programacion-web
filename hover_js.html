@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    .ul_class {
+      display: flex;
+      justify-content: center;
+      gap: 15px; 
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: center;
+    }
+
+    img {
+      width: 200px;
+      height: 200px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .ul_class li a {
+      display: block;
+      margin-top: 8px;
+      text-decoration: none;
+      color: blue;
+    }
+
+    .ul_class li p {
+      margin: 5px 0 0 0;
+    }
+
+    .ul_class li:hover {
+        opacity: 0; /* Oculta el contenedor cuando pasas el mouse */
+    }
+  </style>
+  <script>
+        // Cuando el mouse pasa por encima de algún elemento
+        window.addEventListener('mouseover', function(evt) {
+        // Si elemento tiene la clase `header` que se cambie a verde y si es un subtitle que se cambia rojo
+        if (evt.target.classList.contains('header')) {
+            evt.target.style.color = 'green';
+        }
+        if (evt.target.classList.contains('subtitle')) {
+            evt.target.style.color = 'red';
+        }
+        });
+</script>
+</head>
+<body>
+  <h1 class="header" style="color:red">Hello World! Hello OpenDay!</h1>
+  <h6 class="subtitle" style="color:green;">Hello World! Hello OpenDay!</h6>
+
+  <ul class="ul_class">
+    <li>
+      <img src="images/42.jpg" alt="">
+      <p>Description for Image 1</p>
+      <a href="https://www.42Urduliz.com/" target="_blank">42Urduliz</a> 
+    </li>
+    <li>
+      <img src="images/img_girl.jpg" alt="">
+      <p>Description for Image 2</p>
+      <a href="https://www.42network.org/" target="_blank">42network</a> 
+    </li>
+  </ul>
+</body>
+</html>
+
